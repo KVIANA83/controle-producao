@@ -54,14 +54,20 @@ public class Atendimento {
     @Column(name = "status_atendimento")
     private boolean statusAtendimento;
 
-    // Relacionamento com paciente
+    // RELACIONAMENTOS ENTRE ENTIDADES
+    // Muitos atendimentos para 1 paciente
     @ManyToOne
     @JoinColumn(name = "id_paciente", nullable = false)
     private Paciente paciente;
 
-    // Relacionamento com profissional
+    // Muitos atendimentos para 1 profissional
     @ManyToOne
     @JoinColumn(name = "id_profissional", nullable = false)
     private Profissional profissional;
+
+    // Muitos atendimentos para 1 usuário (recepcionista)
+    @ManyToOne
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;
 
 }

@@ -25,7 +25,7 @@ public class AtendimentoService {
 
     public AtendimentoDTO criarAtendimento(CreateAtendimentoDTO dto, boolean statusAtendimento) {
 
-        Paciente paciente = pacienteRepository.findById(dto.getIdPaciente())
+        Paciente paciente = pacienteRepository.findByIdPaciente(dto.getIdPaciente())
             .orElseThrow(() -> new RuntimeException("Paciente não encontrado"));
 
         Profissional profissional = profissionalRepository.findByIdProfissional(dto.getIdProfissional())

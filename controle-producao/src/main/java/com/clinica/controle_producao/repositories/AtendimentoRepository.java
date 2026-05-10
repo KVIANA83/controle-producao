@@ -20,5 +20,7 @@ public interface AtendimentoRepository extends JpaRepository<Atendimento, Long> 
     List<Atendimento> findByEspecialidade(String especialidade);
 
     List<Atendimento> findByTea(Boolean tea);
+
+    List<Atendimento> findByPaciente_idPaciente(Long idPaciente);
     
 }

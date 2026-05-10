@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS usuario;
+DROP TABLE IF EXISTS profissional;
+DROP TABLE IF EXISTS paciente;
+DROP TABLE IF EXISTS atendimento;
+
+
+CREATE TABLE usuario (
+id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+login VARCHAR(50) NOT NULL UNIQUE,
+senha VARCHAR(100) NOT NULL,
+funcao VARCHAR(20) NOT NULL);
+
+CREATE TABLE profissional (
+id_profissional INT PRIMARY KEY AUTO_INCREMENT,
+nome_profissional VARCHAR(50) NOT NULL,
+especialidade VARCHAR(50) NOT NULL);
+
+CREATE TABLE paciente (
+id_paciente INT PRIMARY KEY AUTO_INCREMENT,
+nome_paciente VARCHAR(50) NOT NULL,
+tea BOOLEAN NOT NULL);
+
+CREATE TABLE atendimento (
+id_atendimento INT PRIMARY KEY AUTO_INCREMENT,
+data_atendimento DATE NOT NULL,
+dia_semana VARCHAR(12) NOT NULL,
+tempo_atendimento INT NOT NULL,
+tea BOOLEAN NOT NULL,
+status_atendimento BOOLEAN NOT NULL,
+id_paciente INT NOT NULL,
+id_profissional INT NOT NULL,
+id_usuario INT NOT NULL);
+
+ALTER TABLE atendimento ADD CONSTRAINT atendimento_id_paciente_paciente_id_paciente FOREIGN KEY (id_paciente) REFERENCES paciente(id_paciente);
+ALTER TABLE atendimento ADD CONSTRAINT atendimento_id_profissional_profissional_id_profissional FOREIGN KEY (id_profissional) REFERENCES profissional(id_profissional);
+ALTER TABLE atendimento ADD CONSTRAINT atendimento_id_usuario_usuario_id_usuario FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario);
