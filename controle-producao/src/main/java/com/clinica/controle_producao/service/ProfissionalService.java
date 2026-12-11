@@ -1,9 +1,12 @@
+
 package com.clinica.controle_producao.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
+import com.clinica.controle_producao.DTO.CreateProfissionalDTO;
 import com.clinica.controle_producao.DTO.ProfissionalDTO;
 import com.clinica.controle_producao.model.Profissional;
 import com.clinica.controle_producao.repositories.ProfissionalRepository;
@@ -13,15 +16,23 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class ProfissionalService {
-    
-    private static final ProfissionalRepository profissionalRepository = null;
+
+    private final ProfissionalRepository profissionalRepository;
 
     // Criar profissional
-    public ProfissionalDTO criarProfissional(ProfissionalDTO dto) {
+    public ProfissionalDTO criarProfissional(CreateProfissionalDTO dto) {
+
+        if (dto == null
+                || !StringUtils.hasText(dto.getNomeProfissional())
+                || !StringUtils.hasText(dto.getEspecialidade())) {
+            throw new IllegalArgumentException(
+                    "Nome e especialidade são obrigatórios");
+        }
 
         Profissional profissional = new Profissional();
-        profissional.setNomeProfissional(dto.getNomeProfissional());
-        profissional.setEspecialidade(dto.getEspecialidade());
+
+        profissional.setNomeProfissional(dto.getNomeProfissional().trim());
+        profissional.setEspecialidade(dto.getEspecialidade().trim());
 
         Profissional salvo = profissionalRepository.save(profissional);
 
@@ -29,44 +40,53 @@ public class ProfissionalService {
     }
 
     // Buscar profissional por ID
-    public List<ProfissionalDTO> buscarPorId(Long idProfissional) {
+    public ProfissionalDTO buscarPorId(Long idProfissional) {
 
-        Profissional profissional = profissionalRepository.findByIdProfissional(idProfissional)
-                .orElseThrow(() -> new RuntimeException("Profissional não encontrado"));
+        Profissional profissional = profissionalRepository
+                .findByIdProfissional(idProfissional)
+                .orElseThrow(() -> new RuntimeException(
+                        "Profissional não encontrado"));
 
-        return List.of(toDTO(profissional));
-
+        return toDTO(profissional);
     }
 
     // Listar todos os profissionais
     public List<ProfissionalDTO> listarTodos() {
-        List<Profissional> profissionais = profissionalRepository.findAll();
-        return profissionais.stream().map(this::toDTO).toList();
+
+        return profissionalRepository.findAll()
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
-    // Buscar profissional por especialidade
-    public List<ProfissionalDTO> buscarPorEspecialidade(String especialidade) {
-        Profissional profissional = profissionalRepository.findByEspecialidade(especialidade)
-                .orElseThrow(() -> new RuntimeException("Profissional não encontrado"));
+    // Buscar profissionais por especialidade
+    public List<ProfissionalDTO> buscarPorEspecialidade(
+            String especialidade) {
 
-        return List.of(toDTO(profissional));
+        return profissionalRepository
+                .findByEspecialidadeIgnoreCase(especialidade)
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
-    // Buscar profissional por nome
+    // Buscar profissionais por nome
     public List<ProfissionalDTO> buscarPorNome(String nomeProfissional) {
-        Profissional profissional = profissionalRepository.findByNomeProfissional(nomeProfissional)
-                .orElseThrow(() -> new RuntimeException("Profissional não encontrado"));
 
-        return List.of(toDTO(profissional));
+        return profissionalRepository
+                .findByNomeProfissionalContainingIgnoreCase(nomeProfissional)
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
     // Conversão Entity → DTO
     private ProfissionalDTO toDTO(Profissional profissional) {
+
         return ProfissionalDTO.builder()
                 .idProfissional(profissional.getIdProfissional())
                 .nomeProfissional(profissional.getNomeProfissional())
                 .especialidade(profissional.getEspecialidade())
                 .build();
     }
-
 }

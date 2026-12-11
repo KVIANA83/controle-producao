@@ -1,3 +1,4 @@
+
 package com.clinica.controle_producao.controller;
 
 import java.util.List;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.clinica.controle_producao.DTO.CreateProfissionalDTO;
 import com.clinica.controle_producao.DTO.ProfissionalDTO;
 import com.clinica.controle_producao.service.ProfissionalService;
 
@@ -23,36 +25,47 @@ public class ProfissionalController {
 
     private final ProfissionalService profissionalService;
 
-    // Endpoint para criar um novo profissional
+    // Criar profissional
     @PostMapping
-    public ResponseEntity<ProfissionalDTO> criar(@RequestBody ProfissionalDTO dto) {
+    public ResponseEntity<ProfissionalDTO> criar(
+            @RequestBody CreateProfissionalDTO dto) {
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(profissionalService.criarProfissional(dto));
     }
 
-    // Listar todos os profissionais
+    // Listar todos
     @GetMapping
     public ResponseEntity<List<ProfissionalDTO>> listar() {
+
         return ResponseEntity.ok(profissionalService.listarTodos());
     }
 
-    // Listar profissionais por ID
-    @GetMapping("/profissional/{id}")
-    public ResponseEntity<List<ProfissionalDTO>> buscarPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(profissionalService.buscarPorId(id));
+    // Buscar por ID
+    @GetMapping("/id/{id}")
+    public ResponseEntity<ProfissionalDTO> buscarPorId(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                profissionalService.buscarPorId(id));
     }
 
-    // Listar profissionais por especialidade
-    @GetMapping("/profissional/{especialidade}")
-    public ResponseEntity<List<ProfissionalDTO>> buscarPorEspecialidade(@PathVariable String especialidade) {
-        return ResponseEntity.ok(profissionalService.buscarPorEspecialidade(especialidade));
+    // Buscar por especialidade
+    @GetMapping("/especialidade/{especialidade}")
+    public ResponseEntity<List<ProfissionalDTO>> buscarPorEspecialidade(
+            @PathVariable String especialidade) {
+
+        return ResponseEntity.ok(
+                profissionalService.buscarPorEspecialidade(especialidade));
     }
 
-    // Listar profissionais por nome
-    @GetMapping("/profissional/{nomeProfissional}")
-    public ResponseEntity<List<ProfissionalDTO>> buscarPorNome(@PathVariable String nomeProfissional) {
-        return ResponseEntity.ok(profissionalService.buscarPorNome(nomeProfissional));
-    }
+    // Buscar por nome
+    @GetMapping("/nome/{nomeProfissional}")
+    public ResponseEntity<List<ProfissionalDTO>> buscarPorNome(
+            @PathVariable String nomeProfissional) {
 
+        return ResponseEntity.ok(
+                profissionalService.buscarPorNome(nomeProfissional));
+    }
 }

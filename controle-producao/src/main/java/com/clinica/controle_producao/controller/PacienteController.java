@@ -1,3 +1,4 @@
+
 package com.clinica.controle_producao.controller;
 
 import java.util.List;
@@ -21,33 +22,43 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/paciente")
 @RequiredArgsConstructor
 public class PacienteController {
-    
+
     private final PacienteService pacienteService;
 
-        // Criar paciente
+    // Criar paciente
     @PostMapping
     public ResponseEntity<PacienteDTO> criar(@RequestBody CreatePacienteDTO dto) {
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(pacienteService.criarPaciente(dto));
     }
 
+    // Listar todos
+    @GetMapping
+    public ResponseEntity<List<PacienteDTO>> listarTodos() {
+
+        return ResponseEntity.ok(pacienteService.listarTodos());
+    }
+
     // Buscar por ID
-    @GetMapping("/paciente{id}")
+    @GetMapping("/id/{id}")
     public ResponseEntity<PacienteDTO> buscarPorId(@PathVariable Long id) {
+
         return ResponseEntity.ok(pacienteService.buscarPorId(id));
     }
 
     // Buscar por nome
-    @GetMapping("/paciente/{nome}")
+    @GetMapping("/nome/{nome}")
     public ResponseEntity<PacienteDTO> buscarPorNome(@PathVariable String nome) {
+
         return ResponseEntity.ok(pacienteService.buscarPorNome(nome));
     }
 
     // Buscar por TEA
-    @GetMapping("/paciente/{tea}")
+    @GetMapping("/tea/{tea}")
     public ResponseEntity<List<PacienteDTO>> buscarPorTea(@PathVariable boolean tea) {
+
         return ResponseEntity.ok(pacienteService.buscarPorTea(tea));
     }
-
 }

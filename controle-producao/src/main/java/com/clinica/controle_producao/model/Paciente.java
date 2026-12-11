@@ -1,3 +1,4 @@
+
 package com.clinica.controle_producao.model;
 
 import java.util.List;
@@ -21,21 +22,19 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Table(name = "paciente")
 public class Paciente {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     @Column(name = "id_paciente")
     private Long idPaciente;
 
-    @Column(name = "nome_paciente")
+    @Column(name = "nome_paciente", nullable = false)
     private String nomePaciente;
 
-    @Column(name = "tea")
+    @Column(name = "tea", nullable = false)
     private boolean tea;
-    
-    // 1 Paciente -> N Atendimentos
+
+    // Um paciente pode possuir vários atendimentos.
     @OneToMany(mappedBy = "paciente")
     private List<Atendimento> atendimentos;
-    
 }

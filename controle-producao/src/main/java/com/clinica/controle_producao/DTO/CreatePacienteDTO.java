@@ -1,3 +1,4 @@
+
 package com.clinica.controle_producao.DTO;
 
 import lombok.AllArgsConstructor;
@@ -10,9 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CreatePacienteDTO {
-    
-    private Long idPaciente;
+
     private String nomePaciente;
     private boolean tea;
-
 }

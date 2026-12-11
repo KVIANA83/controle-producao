@@ -1,5 +1,6 @@
 package com.clinica.controle_producao.repositories;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,8 +13,8 @@ public interface ProfissionalRepository extends JpaRepository<Profissional, Long
     
     Optional<Profissional> findByIdProfissional(Long idProfissional);
 
-    Optional<Profissional> findByNomeProfissional(String nomeProfissional);
+    List<Profissional> findByEspecialidadeIgnoreCase(String especialidade);
 
-    Optional<Profissional> findByEspecialidade(String especialidade);
+    List<Profissional> findByNomeProfissionalContainingIgnoreCase(String nomeProfissional);
 
 }

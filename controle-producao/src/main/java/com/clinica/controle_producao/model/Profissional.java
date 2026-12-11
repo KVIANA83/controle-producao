@@ -31,13 +31,9 @@ public class Profissional {
 
     @Column(name = "especialidade", nullable = false)
     private String especialidade;
-
-    public Object getNome() {
-        
-        throw new UnsupportedOperationException("Unimplemented method 'getNome'");
-    }
     
     // 1 Profissional -> N Atendimentos
+    // Um profissional pode realizar vários atendimentos
     @OneToMany(mappedBy = "profissional")
     private List<Atendimento> atendimentos;
     

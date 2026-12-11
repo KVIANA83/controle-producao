@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class CreateProfissionalDTO {
     
-    private Long idProfissional;
     private String nomeProfissional;
     private String especialidade;
 
