@@ -10,6 +10,7 @@ com\clinica\controle_producao\controller\PacienteController.class
 com\clinica\controle_producao\exceptions\ValidacaoException.class
 com\clinica\controle_producao\DTO\CreateUsuarioDTO.class
 com\clinica\controle_producao\DTO\ProfissionalDTO.class
+com\clinica\controle_producao\exceptions\RecursoDuplicadoException.class
 com\clinica\controle_producao\repositories\PacienteRepository.class
 com\clinica\controle_producao\service\AtendimentoService.class
 com\clinica\controle_producao\DTO\CreateAtendimentoDTO$CreateAtendimentoDTOBuilder.class
@@ -27,6 +28,7 @@ com\clinica\controle_producao\exceptions\ErrorBody$ErrorBodyBuilder.class
 com\clinica\controle_producao\controller\AtendimentoController.class
 com\clinica\controle_producao\DTO\UsuarioDTO$UsuarioDTOBuilder.class
 com\clinica\controle_producao\DTO\CreateProfissionalDTO.class
+com\clinica\controle_producao\exceptions\CredenciaisInvalidasException.class
 com\clinica\controle_producao\model\Profissional.class
 com\clinica\controle_producao\DTO\LoginDTO$LoginDTOBuilder.class
 com\clinica\controle_producao\model\Atendimento$AtendimentoBuilder.class
