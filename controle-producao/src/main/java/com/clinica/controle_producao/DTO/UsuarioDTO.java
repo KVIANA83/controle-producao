@@ -10,9 +10,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UsuarioDTO {
-    
+
     private Long idUsuario;
     private String login;
     private String funcao;
-    
+    private String token;
+
 }
